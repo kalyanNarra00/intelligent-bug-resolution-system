@@ -40,7 +40,7 @@ class ASTParser:
                 is_method = any(
                     isinstance(parent, ast.ClassDef)
                     for parent in ast.walk(tree)
-                    if hasattr(parent, "body") and node in getattr(parent, "body", [])
+                    if isinstance(getattr(parent, "body", None), list) and node in parent.body
                 )
                 entity_type = EntityType.METHOD if is_method else EntityType.FUNCTION
                 end_line = node.end_lineno or node.lineno
